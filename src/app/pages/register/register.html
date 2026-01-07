@@ -1,0 +1,85 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-zinc-900 to-zinc-800">
+  <div class="bg-zinc-900/70 backdrop-blur-md shadow-lg border border-zinc-700 rounded-2xl p-8 w-full max-w-md text-white">
+    <h1 class="text-3xl font-bold text-center mb-6">
+      Join <span class="text-orange-500">DailyRep</span>
+    </h1>
+
+    <form [formGroup]="registerForm" (ngSubmit)="register()" class="space-y-5">
+
+      <!-- Username -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Username</label>
+        <input
+          type="text"
+          formControlName="username"
+          placeholder="Enter your username"
+          class="w-full bg-zinc-800 border border-zinc-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        />
+      </div>
+
+      @if(registerForm.get('username')?.errors && registerForm.get('username')?.touched){
+      <div class="text-red-600">Invalid Username!</div>
+      }
+
+      <!-- Email -->
+      <div>
+        <label class="block text-sm font-medium mb-1">Email</label>
+        <input
+          type="email"
+          formControlName="email"
+          placeholder="Enter your email"
+          class="w-full bg-zinc-800 border border-zinc-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        />
+      </div>
+
+      @if(registerForm.get('email')?.errors && registerForm.get('email')?.touched){
+      <div class="text-red-600">Invalid Email!</div>
+      }
+
+      <!-- Password-->
+      <div class="relative">
+        <label class="block text-sm font-medium mb-1">Password</label>
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          formControlName="password"
+          placeholder="Enter your password"
+          class="w-full bg-zinc-800 border border-zinc-700 text-white rounded-lg px-4 py-2 pr-10 focus:outline-none focus:ring-2 focus:ring-orange-500"
+        />
+
+        <!-- Eye Icon Button -->
+        <button
+          type="button"
+          (click)="togglePasswordVisibility()"
+          class="absolute right-3 top-9 text-zinc-400 hover:text-orange-500"
+        >
+          <i [class]="showPassword ? 'fa fa-eye-slash' : 'fa fa-eye'"></i>
+        </button>
+      </div>
+
+      @if(registerForm.get('password')?.errors && registerForm.get('password')?.touched){
+      <div class="text-red-600">Invalid Password!</div>
+      }
+
+      <!-- Register Button -->
+      <button
+        type="submit"
+        class="w-full bg-orange-600 hover:bg-orange-500 transition font-semibold rounded-lg py-2 shadow-md"
+      >
+        Register
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="flex items-center my-5">
+      <hr class="flex-grow border-zinc-700" />
+      <span class="text-sm text-zinc-400 px-2">or</span>
+      <hr class="flex-grow border-zinc-700" />
+    </div>
+
+    <!-- Login Link -->
+    <p class="text-center text-sm text-zinc-400">
+      Already have an account?
+      <a routerLink="/login" class="text-orange-500 hover:text-orange-400 font-medium">Login</a>
+    </p>
+  </div>
+</div>

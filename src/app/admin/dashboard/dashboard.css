@@ -1,0 +1,34 @@
+/* Animation for Tab Transitions */
+.animate-in {
+  animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Card Active State */
+button.border-orange-500 {
+  background: rgba(24, 24, 27, 0.8); /* zinc-900 deeper */
+  box-shadow: 0 10px 40px -10px rgba(249, 115, 22, 0.1);
+}
+
+/* Glassmorphism Depth */
+.backdrop-blur-xl {
+  box-shadow: 0 20px 60px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Chart Bars Animation */
+.bg-zinc-800\/40 {
+  animation: growUp 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes growUp {
+  from { height: 0; }
+}
+
+.demo-inline-calendar-card {
+  width: 300px;
+}
+

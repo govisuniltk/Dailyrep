@@ -1,0 +1,4 @@
+/* Show dropdown when the parent (button or menu) has focus */
+.relative:focus-within > div {
+  display: block !important;
+}

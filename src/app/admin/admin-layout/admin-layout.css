@@ -1,0 +1,41 @@
+.admin-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: #18181b;
+  color: white;
+}
+
+/* Header & Footer */
+.admin-header,
+.admin-footer {
+  background-color: #1f1f23;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  /* font-weight: bold; */
+}
+
+/* Body containing sidebar + main content */
+.admin-body {
+  display: flex;
+  flex: 1;             /* take remaining space between header & footer */
+  height: calc(100vh - 120px); /* total viewport minus header+footer */
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  height: 100%;       /* fill height of admin-body */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* Main content */
+.admin-main {
+  flex: 1;
+  padding: 24px;
+  height: 100%;       /* fill height of admin-body */
+}

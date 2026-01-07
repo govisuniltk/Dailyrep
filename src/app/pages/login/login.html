@@ -1,0 +1,56 @@
+<div class="min-h-screen flex items-center justify-center bg-gradient-to-br from-zinc-900 to-zinc-800 mt-[40px]">
+  <!-- Card -->
+  <div
+    class="bg-zinc-900/70 backdrop-blur-md shadow-lg border border-zinc-700 rounded-2xl p-8 w-full max-w-md text-white">
+
+    <!-- Logo / Title -->
+    <h1 class="text-3xl font-bold text-center mb-6">
+      Daily<span class="text-orange-500">Rep</span>
+    </h1>
+
+    <!-- Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="login()" novalidate class="space-y-5">
+
+      <!-- Email -->
+      <div>
+        <label for="email" class="block text-sm font-medium mb-1">Email</label>
+        <input formControlName="email" type="email" id="email" placeholder="Enter your email"
+          class="w-full bg-zinc-800 border border-zinc-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        @if(loginForm.get('email')?.errors && loginForm.get('email')?.touched){
+        <div class="text-red-600 text-sm mt-1">Invalid Email!</div>
+        }
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium mb-1">Password</label>
+        <input formControlName="password" type="password" id="password" placeholder="Enter your password"
+          class="w-full bg-zinc-800 border border-zinc-700 text-white rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-orange-500" />
+        @if(loginForm.get('password')?.errors && loginForm.get('password')?.touched){
+        <div class="text-red-600 text-sm mt-1">Invalid Password!</div>
+        }
+      </div>
+
+      <!-- Only submit, no (click) -->
+      <button type="submit"
+        class="w-full bg-orange-600 hover:bg-orange-500 transition font-semibold rounded-lg py-2 shadow-md">
+        Login
+      </button>
+    </form>
+
+    <!-- Divider -->
+    <div class="flex items-center my-5">
+      <hr class="flex-grow border-zinc-700" />
+      <span class="text-sm text-zinc-400 px-2">or</span>
+      <hr class="flex-grow border-zinc-700" />
+    </div>
+
+    <!-- Register Link -->
+    <p class="text-center text-sm text-zinc-400">
+      Don’t have an account?
+      <a routerLink="/register" class="text-orange-500 hover:text-orange-400 cursor-pointer font-medium">
+        Register
+      </a>
+    </p>
+  </div>
+</div>

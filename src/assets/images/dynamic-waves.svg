@@ -1,0 +1,72 @@
+<!--?xml version="1.0" encoding="UTF-8"?-->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" preserveAspectRatio="none" width="100%" height="100%">
+
+  <defs>
+    <!-- soft blur for glow -->
+    <filter id="fblur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="12" result="b"></feGaussianBlur>
+      <feMerge>
+        <feMergeNode in="b"></feMergeNode>
+        <feMergeNode in="SourceGraphic"></feMergeNode>
+      </feMerge>
+    </filter>
+
+    <!-- subtle grain -->
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="n"></feTurbulence>
+      <feColorMatrix in="n" type="saturate" values="0"></feColorMatrix>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.06"></feFuncA>
+      </feComponentTransfer>
+    </filter>
+
+    <linearGradient id="emeraldGrad" x1="0" x2="1">
+      <stop offset="0%" stop-color="rgba(0,255,180,0.18)"></stop>
+      <stop offset="50%" stop-color="rgba(0,210,160,0.12)"></stop>
+      <stop offset="100%" stop-color="rgba(0,255,180,0.06)"></stop>
+    </linearGradient>
+  </defs>
+
+  <!-- base dark -->
+  <rect width="100%" height="100%" fill="#000"></rect>
+
+  <!-- radial top glow -->
+  <radialGradient id="topGlow" cx="50%" cy="0%" r="70%">
+    <stop offset="0%" stop-color="rgba(0,255,180,0.14)"></stop>
+    <stop offset="60%" stop-color="rgba(0,0,0,0)"></stop>
+  </radialGradient>
+  <rect width="100%" height="45%" fill="url(#topGlow)"></rect>
+
+  <!-- slow moving large wave (back) -->
+  <g opacity="0.12" filter="url(#fblur)">
+    <path d="M -200 820 C 200 720 400 640 900 700 C 1400 760 1700 620 2200 700 L 2200 1200 L -200 1200 Z" fill="url(#emeraldGrad)">
+      <animateTransform attributeName="transform" type="translate" dur="18s" values="0 0; -160 0; 0 0" repeatCount="indefinite"></animateTransform>
+    </path>
+  </g>
+
+  <!-- mid wave -->
+  <g opacity="0.10" filter="url(#fblur)">
+    <path d="M -200 640 C 150 580 500 520 920 560 C 1340 600 1700 540 2200 620 L 2200 1200 L -200 1200 Z" fill="url(#emeraldGrad)">
+      <animateTransform attributeName="transform" type="translate" dur="12s" values="0 0; 120 0; 0 0" repeatCount="indefinite"></animateTransform>
+    </path>
+  </g>
+
+  <!-- front finer lines -->
+  <g stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="1.8" opacity="0.9">
+    <path d="M -200 460 C 0 420 300 400 720 420 C 1140 440 1520 420 2200 460" stroke="rgba(0,255,180,0.10)">
+      <animateTransform attributeName="transform" type="translate" dur="8s" values="0 0; -90 0; 0 0" repeatCount="indefinite"></animateTransform>
+    </path>
+
+    <path d="M -200 520 C 80 480 420 460 860 480 C 1300 500 1640 480 2200 520" stroke="rgba(0,210,160,0.08)">
+      <animateTransform attributeName="transform" type="translate" dur="11s" values="0 0; 110 0; 0 0" repeatCount="indefinite"></animateTransform>
+    </path>
+
+    <path d="M -200 380 C 60 340 380 320 780 340 C 1180 360 1480 320 2200 380" stroke="rgba(0,255,180,0.06)">
+      <animateTransform attributeName="transform" type="translate" dur="14s" values="0 0; -140 0; 0 0" repeatCount="indefinite"></animateTransform>
+    </path>
+  </g>
+
+  <!-- thin particle layer (grain) -->
+  <rect width="100%" height="100%" filter="url(#grain)" opacity="0.03"></rect>
+
+</svg>

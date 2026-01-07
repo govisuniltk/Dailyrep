@@ -1,0 +1,124 @@
+<header class="fixed top-0 left-0 w-full bg-zinc-900 z-40 shadow-md">
+  <nav class="flex items-center justify-between h-16 px-6 md:px-24">
+
+    <!-- Logo -->
+    <a
+      class="font-bold bg-gradient-to-r from-orange-700 to-orange-500 bg-clip-text 
+             text-transparent text-2xl tracking-wide"
+      routerLink="/">
+      DAILYREP
+    </a>
+
+    <!-- ================= Desktop Menu ================= -->
+    <div class="hidden md:flex items-center space-x-10 lg:space-x-16 text-white">
+      <a routerLink="/" class="hover:text-orange-600 font-semibold">Home</a>
+      <a routerLink="/programs" class="hover:text-orange-600 font-semibold">Programs</a>
+      <a routerLink="/guides" class="hover:text-orange-600 font-semibold">Guides</a>
+      <a routerLink="/contact" class="hover:text-orange-600 font-semibold">Contact Us</a>
+    </div>
+
+    <!-- ================= Desktop Account Dropdown ================= -->
+    <div class="relative hidden md:block text-white">
+
+      <!-- NOT LOGGED IN -->
+      @if (!isLoggedIn) {
+        <div class="relative group">
+          <button class="flex items-center gap-1 font-semibold hover:text-orange-600">
+            Login
+            <i class="ri-arrow-down-s-line text-lg"></i>
+          </button>
+
+          <div
+            class="absolute right-0 mt-2 w-40 bg-zinc-800 border border-zinc-700
+                   rounded-lg shadow-lg opacity-0 invisible
+                   group-hover:opacity-100 group-hover:visible
+                   transition-all duration-200"
+          >
+            <a
+              routerLink="/login"
+              class="block px-4 py-2 hover:bg-zinc-700 hover:text-orange-600 font-bold">
+              Login
+            </a>
+            <a
+              routerLink="/register"
+              class="block px-4 py-2 hover:bg-zinc-700 hover:text-orange-600 font-bold">
+              Register
+            </a>
+          </div>
+        </div>
+      }
+
+      <!-- LOGGED IN -->
+      @else {
+        <div class="relative group">
+          <button class="flex items-center gap-1 font-semibold text-orange-500 hover:text-orange-400">
+            Hi, {{ isloginUser }}
+            <i class="ri-arrow-down-s-line text-lg text-white"></i>
+          </button>
+
+          <div
+            class="absolute right-0 mt-2 w-40 bg-zinc-800 border border-zinc-700
+                   rounded-lg shadow-lg opacity-0 invisible
+                   group-hover:opacity-100 group-hover:visible
+                   transition-all duration-200"
+          >
+            <a
+              routerLink="/profile"
+              class="block px-4 py-2 hover:bg-zinc-700 hover:text-orange-600 font-bold">
+              Profile
+            </a>
+            <button
+              (click)="logout()"
+              class="w-full text-left px-4 py-2 hover:bg-zinc-700 hover:text-orange-600 font-bold">
+              Logout
+            </button>
+          </div>
+        </div>
+      }
+
+    </div>
+
+    <!-- ================= Mobile Menu Button ================= -->
+    <button (click)="handleMenu()" class="p-2 md:hidden text-white">
+      <i class="ri-menu-4-line text-2xl"></i>
+    </button>
+
+  </nav>
+
+  <!-- ================= Mobile Menu ================= -->
+  @if (isMenuOpen) {
+    <div class="fixed inset-0 bg-zinc-900 z-50 flex flex-col">
+
+      <div class="flex justify-between items-center h-16 px-6 border-b border-zinc-800">
+        <a routerLink="/" class="font-bold text-2xl text-orange-500">DAILYREP</a>
+        <button (click)="handleMenu()" class="text-white">
+          <i class="ri-close-line text-2xl"></i>
+        </button>
+      </div>
+
+      <ul class="flex flex-col gap-6 px-6 mt-8 text-white">
+        <li><a routerLink="/" class="font-bold hover:text-orange-600">Home</a></li>
+        <li><a routerLink="/programs" class="font-bold hover:text-orange-600">Programs</a></li>
+        <li><a routerLink="/guides" class="font-bold hover:text-orange-600">Guides</a></li>
+        <li><a routerLink="/contact" class="font-bold hover:text-orange-600">Contact Us</a></li>
+
+        @if (!isLoggedIn) {
+          <li><a routerLink="/login" class="font-bold hover:text-orange-600">Login</a></li>
+          <li><a routerLink="/register" class="font-bold hover:text-orange-600">Register</a></li>
+        }
+
+        @else {
+          <li class="font-bold text-orange-500">Hi, {{ isloginUser }}</li>
+          <li><a routerLink="/profile" class="font-bold hover:text-orange-600">Profile</a></li>
+          <li>
+            <button
+              (click)="logout()"
+              class="mt-2 px-4 py-2 rounded bg-orange-600 hover:bg-orange-700 text-white font-medium">
+              Logout
+            </button>
+          </li>
+        }
+      </ul>
+    </div>
+  }
+</header>

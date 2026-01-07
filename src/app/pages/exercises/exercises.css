@@ -1,0 +1,57 @@
+/* The Modern Pill Pagination Styling */
+.best-pagination ::ng-deep .ngx-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(15, 15, 18, 0.9); /* Slightly darker for better contrast */
+  padding: 10px 24px;
+  border-radius: 100px;
+  border: 1px solid rgba(63, 63, 70, 0.4); 
+  backdrop-filter: blur(12px);
+}
+
+/* 1. DEFAULT STATE: Dimmed visible gray */
+.best-pagination ::ng-deep .ngx-pagination li,
+.best-pagination ::ng-deep .ngx-pagination li a {
+  color: #71717a !important; /* zinc-400 (visible but secondary) */
+  text-decoration: none !important;
+  transition: all 0.3s ease;
+  background: transparent !important; /* Ensures NO white cube */
+}
+
+/* 2. HOVER STATE: Light up the text in Orange */
+.best-pagination ::ng-deep .ngx-pagination li:hover:not(.current),
+.best-pagination ::ng-deep .ngx-pagination li:hover:not(.current) a {
+  color: #f97316 !important; /* Orange text on hover */
+  background: transparent !important; /* Removes white cube */
+}
+
+/* 3. ACTIVE STATE: Solid Orange circle */
+.best-pagination ::ng-deep .ngx-pagination .current {
+  background: #f97316 !important; /* Solid Orange Background */
+  color: #000000 !important; /* Black text for contrast */
+  font-weight: 800;
+  border-radius: 50% !important;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(249, 115, 22, 0.3);
+}
+
+/* 4. PREV/NEXT ARROWS: Bright White */
+.best-pagination ::ng-deep .ngx-pagination .pagination-previous a,
+.best-pagination ::ng-deep .ngx-pagination .pagination-next a {
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+/* Remove hover cube from arrows too */
+.best-pagination ::ng-deep .ngx-pagination .pagination-previous:hover,
+.best-pagination ::ng-deep .ngx-pagination .pagination-next:hover {
+  background: transparent !important;
+}

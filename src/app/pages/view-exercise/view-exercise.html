@@ -1,0 +1,93 @@
+<!-- MAIN WRAPPER WITH MODERN DAILYREP ORANGE + ZINC THEME -->
+<div class="min-h-screen bg-gradient-to-br from-zinc-900 via-black to-zinc-800 text-white pt-24 pb-16 px-5 md:px-20">
+
+    <!-- Header Card -->
+    <div class="bg-neutral-900/80 backdrop-blur-xl border border-neutral-700 shadow-2xl p-6 rounded-2xl mb-8">
+        <h1 class="text-3xl md:text-4xl font-extrabold tracking-wide text-orange-400">
+            {{ exercise.name }}
+        </h1>
+
+        <div class="flex flex-wrap gap-3 mt-4">
+            <span class="px-3 py-1 rounded-xl bg-neutral-800 border border-neutral-700 text-sm uppercase">
+                {{ exercise.category }}
+            </span>
+
+            <span
+                class="px-3 py-1 rounded-xl bg-orange-500/20 text-orange-400 border border-orange-500/40 text-sm uppercase">
+                {{ exercise.level }}
+            </span>
+        </div>
+    </div>
+
+    <!-- ROW 1: DETAILS + MUSCLES -->
+    <div class="grid md:grid-cols-2 gap-8 mb-8">
+        <!-- Exercise Details -->
+        <div class="bg-neutral-900/80 p-6 rounded-2xl border border-neutral-700 shadow-xl">
+            <h2 class="text-xl font-semibold mb-4 text-orange-400">Exercise Details</h2>
+            <div class="space-y-3 text-sm text-gray-300">
+                <p><span class="text-gray-400">Force:</span> {{ exercise.force }}</p>
+                <p><span class="text-gray-400">Mechanic:</span> {{ exercise.mechanic }}</p>
+                <p><span class="text-gray-400">Equipment:</span> {{ exercise.equipment }}</p>
+            </div>
+        </div>
+
+        <!-- Muscles Involved -->
+        <div class="bg-neutral-900/80 p-6 rounded-2xl border border-neutral-700 shadow-xl">
+            <h2 class="text-xl font-semibold mb-4 text-orange-400">Muscles Involved</h2>
+
+            <h3 class="text-sm text-gray-400 mb-2">Primary</h3>
+            <div class="flex flex-wrap gap-2 mb-4">
+                @for (muscle of exercise.primaryMuscles; track $index) {
+                <span class="px-3 py-1 bg-neutral-800 border border-neutral-700 rounded-xl text-sm">
+                    {{ muscle }}
+                </span>
+                }
+            </div>
+
+            <h3 class="text-sm text-gray-400 mb-2">Secondary</h3>
+            <div class="flex flex-wrap gap-2">
+                @for (muscle of exercise.secondaryMuscles; track $index) {
+                <span class="px-3 py-1 bg-neutral-800 border border-neutral-700 rounded-xl text-sm">
+                    {{ muscle }}
+                </span>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ROW 2: IMAGES -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        @for (img of exercise.images; track $index) {
+        <img [src]="'https://ik.imagekit.io/yuhonas/' + img"
+            class="w-full h-72 md:h-80 object-cover rounded-2xl shadow-xl border border-neutral-700"
+            alt="{{ exercise.name + ' image ' + ($index + 1) }}" />
+        }
+    </div>
+
+    <!-- ROW 3: INSTRUCTIONS -->
+    <div class="bg-neutral-900/80 p-6 rounded-2xl border border-neutral-700 shadow-xl">
+        <h2 class="text-xl font-semibold mb-4 text-orange-400">Instructions</h2>
+        <ol class="space-y-4">
+            @for (step of exercise.instructions; track $index; let i = $index) {
+            <li class="pl-4 border-l-2 border-orange-400/60">
+                <span class="text-orange-400 font-bold mr-2">{{ i + 1 }}.</span>
+                {{ step }}
+            </li>
+            }
+        </ol>
+    </div>
+
+    <!-- ACTION BUTTON -->
+    <div class="flex justify-evenly mt-12">
+        <button (click)="downloadExercise()"
+            class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-lg hover:shadow-orange-500/20 transition">
+            Download
+        </button>
+        <button (click)="saveExercise()"
+            class="px-6 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-xl shadow-lg hover:shadow-orange-500/20 transition">
+            Save
+        </button>
+    </div>
+
+
+</div>

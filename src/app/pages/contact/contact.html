@@ -1,0 +1,91 @@
+<div class="min-h-screen bg-zinc-950 text-white pt-32 pb-20 px-6 selection:bg-orange-500/30">
+  <div class="max-w-7xl mx-auto">
+    
+    <div class="text-center mb-16">
+      <h1 class="text-5xl md:text-7xl font-black tracking-tighter mb-4 italic uppercase">
+        Leave a <span class="text-orange-500">Legacy</span>
+      </h1>
+      <p class="text-zinc-500 text-lg max-w-xl mx-auto">
+        Your feedback drives the DailyRep community. Share your journey with us.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      
+      <div class="lg:col-span-5 hidden lg:block space-y-8">
+        <div class="p-8 bg-zinc-900/20 border border-zinc-800 rounded-[2.5rem] backdrop-blur-md">
+          <h3 class="text-orange-500 font-bold uppercase tracking-widest text-sm mb-4">Why Share?</h3>
+          <p class="text-zinc-400 leading-relaxed italic">
+            "DailyRep isn't just an app; it's a movement. Your testimonials help other athletes find the discipline they need to succeed."
+          </p>
+          <div class="mt-6 flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-zinc-800 border border-zinc-700 flex items-center justify-center">
+              <i class="ri-double-quotes-r text-orange-500"></i>
+            </div>
+            <span class="text-xs font-bold uppercase tracking-tighter text-zinc-500">— DailyRep Team</span>
+          </div>
+        </div>
+
+        <div class="flex gap-4">
+          <div class="flex-1 p-6 bg-zinc-900/40 border border-zinc-800 rounded-3xl text-center">
+            <i class="ri-mail-send-line text-2xl text-orange-500 mb-2 block"></i>
+            <span class="text-[10px] font-bold uppercase text-zinc-600 tracking-widest">Email Support</span>
+          </div>
+          <div class="flex-1 p-6 bg-zinc-900/40 border border-zinc-800 rounded-3xl text-center">
+            <i class="ri-instagram-line text-2xl text-orange-500 mb-2 block"></i>
+            <span class="text-[10px] font-bold uppercase text-zinc-600 tracking-widest">Community</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7">
+        <div class="bg-zinc-900/40 border border-zinc-800 p-1 rounded-[3rem] shadow-2xl shadow-black">
+          <div class="bg-zinc-900/80 backdrop-blur-xl p-8 md:p-12 rounded-[2.8rem]">
+            
+            <form [formGroup]="testimonyForm" (ngSubmit)="addTestimony()" class="space-y-6">
+              
+              <div class="space-y-2">
+                <label class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 ml-2">Athlete Name</label>
+                <input
+                  formControlName="name"
+                  placeholder="e.g. John Doe"
+                  [class.border-red-500]="testimonyForm.get('name')?.invalid && testimonyForm.get('name')?.touched"
+                  class="w-full p-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 transition-all placeholder:text-zinc-700"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 ml-2">Email Address</label>
+                <input
+                  formControlName="email"
+                  placeholder="athlete@dailyrep.com"
+                  [class.border-red-500]="testimonyForm.get('email')?.invalid && testimonyForm.get('email')?.touched"
+                  class="w-full p-4 rounded-2xl bg-zinc-950 border border-zinc-800 text-white outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 transition-all placeholder:text-zinc-700"
+                />
+              </div>
+
+              <div class="space-y-2">
+                <label class="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-500 ml-2">Your Experience</label>
+                <textarea
+                  formControlName="message"
+                  placeholder="How has DailyRep changed your workout routine?"
+                  [class.border-red-500]="testimonyForm.get('message')?.invalid && testimonyForm.get('message')?.touched"
+                  class="w-full p-4 h-40 rounded-2xl bg-zinc-950 border border-zinc-800 text-white outline-none resize-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 transition-all placeholder:text-zinc-700"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                [disabled]="testimonyForm.invalid"
+                class="w-full bg-orange-600 hover:bg-orange-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white font-black py-5 rounded-2xl uppercase tracking-[0.3em] transition-all active:scale-[0.98] shadow-lg shadow-orange-950/20">
+                Post Testimonial
+              </button>
+
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import '../node_modules/@angular/material/prebuilt-themes/cyan-orange.css';
+
+
+body{
+    color: white;
+    font-family: "Play", sans-serif;
+    margin: 0px;
+    padding: 0px;
+}
+
+#dailyrep{
+    padding-right: 30px;
+}
+
+#nav-dialog {
+  transition: transform 0.3s ease-in-out;
+}
+
+.hide-layout app-header,
+.hide-layout app-footer {
+  display: none !important;
+}
+
+
+
+
+
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

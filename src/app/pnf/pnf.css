@@ -1,0 +1,41 @@
+.pnf-container {
+  background: #0D0D0D;
+  color: #FFFFFF;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.pnf-heading {
+  font-size: 8rem;
+  font-weight: 800;
+  color: #39FF14;
+  text-shadow: 0 0 20px #39ff1480;
+}
+
+.pnf-subtext {
+  font-size: 1.4rem;
+  margin-top: 20px;
+  color: #CCCCCC;
+}
+
+.pnf-btn {
+  margin-top: 30px;
+  padding: 12px 28px;
+  background: #39FF14;
+  color: #0D0D0D;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+  border: none;
+  cursor: pointer;
+}
+
+.pnf-btn:hover {
+  background: #1F51FF;
+  color: #FFF;
+  box-shadow: 0 0 15px #1F51FF;
+}

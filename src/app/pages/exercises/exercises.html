@@ -1,0 +1,111 @@
+<div class="px-4 md:px-12 bg-zinc-950 min-h-screen text-white pb-20">
+
+  <div class="pt-20 mb-10 text-center md:text-left">
+    <h1 class="text-3xl md:text-4xl font-bold text-amber-600 tracking-tight">
+      Explore Exercises
+    </h1>
+    <p class="text-zinc-500 mt-2">Discover the perfect movements for your fitness goals.</p>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-4 gap-10">
+
+    <aside class="lg:col-span-1 space-y-6">
+      <div class="bg-zinc-900/50 backdrop-blur-md rounded-3xl p-6 border border-zinc-800 shadow-2xl sticky top-24">
+        <h2 class="text-xl font-semibold mb-6 text-orange-400 flex items-center gap-2">
+          <i class="ri-filter-3-line"></i> Filters
+        </h2>
+
+        <div class="relative mb-6">
+          <i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-zinc-500"></i>
+          <input type="text" [(ngModel)]="searchKey" (input)="filterAllExercises()" placeholder="Search..." 
+            class="w-full pl-11 pr-4 py-3 rounded-2xl bg-zinc-800 border border-zinc-700 text-sm focus:ring-2 focus:ring-orange-500 transition outline-none">
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Category</span>
+            <select [(ngModel)]="selectedCategory" (change)="filterAllExercises()" 
+              class="w-full mt-1 p-3 rounded-xl bg-zinc-800 border border-zinc-700 text-sm text-white focus:ring-1 focus:ring-orange-500 outline-none">
+              <option>All</option>
+              @for(cat of categoryArray; track cat) { <option>{{cat}}</option> }
+            </select>
+          </div>
+
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Level</span>
+            <select [(ngModel)]="selectedLevel" (change)="filterAllExercises()" 
+              class="w-full mt-1 p-3 rounded-xl bg-zinc-800 border border-zinc-700 text-sm text-white focus:ring-1 focus:ring-orange-500 outline-none">
+              <option>All</option>
+              @for(lvl of levelArray; track lvl) { <option>{{lvl}}</option> }
+            </select>
+          </div>
+
+          <div>
+            <span class="text-[10px] uppercase tracking-widest text-zinc-500 ml-1">Equipment</span>
+            <select [(ngModel)]="selectedEquipment" (change)="filterAllExercises()" 
+              class="w-full mt-1 p-3 rounded-xl bg-zinc-800 border border-zinc-700 text-sm text-white focus:ring-1 focus:ring-orange-500 outline-none">
+              <option>All</option>
+              @for(eq of equipmentArray; track eq) { <option>{{eq}}</option> }
+            </select>
+          </div>
+
+          <button (click)="resetFilters()" class="w-full mt-4 py-3 bg-zinc-800 hover:bg-zinc-700 text-white rounded-2xl text-sm font-semibold transition border border-zinc-700">
+            Reset All
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="lg:col-span-3">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+        @for(exercise of allExercises | paginate: { itemsPerPage: itemsPerPage, currentPage: p }; track exercise._id) {
+        <div (click)="viewExercise(exercise._id)"
+          class="group bg-zinc-900/40 border border-zinc-800 rounded-[2rem] overflow-hidden hover:border-orange-500/40 transition-all duration-500 cursor-pointer flex flex-col">
+          
+          <div class="relative h-52 overflow-hidden">
+            <img [src]="'https://ik.imagekit.io/yuhonas/' + exercise.images[0]" [alt]="exercise.name"
+              class="w-full h-full object-cover grayscale-[0.5] group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent"></div>
+            <span class="absolute bottom-4 left-4 px-3 py-1 bg-orange-600/20 backdrop-blur-md border border-orange-500/30 rounded-full text-[10px] font-bold uppercase tracking-widest text-orange-400">
+              {{exercise.level}}
+            </span>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-white group-hover:text-orange-400 transition-colors">{{exercise.name}}</h3>
+            <div class="mt-4 flex flex-wrap gap-2">
+              <span class="text-xs px-2 py-1 bg-zinc-800 rounded-md text-zinc-400">{{exercise.category}}</span>
+              <span class="text-xs px-2 py-1 bg-zinc-800 rounded-md text-zinc-400">{{exercise.equipment}}</span>
+            </div>
+          </div>
+        </div>
+        }
+      </div>
+
+      @if(allExercises.length > 0) {
+      <div class="mt-16 flex flex-col items-center gap-6">
+        <pagination-controls 
+          (pageChange)="handlePageChange($event)" 
+          previousLabel="Prev" 
+          nextLabel="Next"
+          class="best-pagination">
+        </pagination-controls>
+
+        <p class="text-[10px] text-zinc-600 uppercase tracking-[0.3em] font-bold">
+          Showing {{ (p - 1) * itemsPerPage + 1 }} - {{ p * itemsPerPage > allExercises.length ? allExercises.length : p * itemsPerPage }} 
+          of {{ allExercises.length }} Exercises
+        </p>
+      </div>
+      }
+
+      @if(allExercises.length === 0) {
+      <div class="flex flex-col items-center justify-center py-20 bg-zinc-900/20 rounded-[3rem] border border-dashed border-zinc-800">
+        <i class="ri-find-replace-line text-6xl text-zinc-800 mb-4"></i>
+        <h3 class="text-xl font-medium text-zinc-500">No matching exercises found</h3>
+        <button (click)="resetFilters()" class="mt-4 text-orange-500 hover:underline">Clear all filters</button>
+      </div>
+      }
+    </main>
+
+  </div>
+</div>
